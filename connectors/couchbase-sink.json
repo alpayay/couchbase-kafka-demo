@@ -1,0 +1,36 @@
+{
+  "name": "couchbase-sink",
+  "config": {
+    "connector.class": "com.couchbase.connect.kafka.CouchbaseSinkConnector",
+    "tasks.max": "2",
+
+    "topics": "external.events",
+
+    "couchbase.seed.nodes": "couchbase",
+    "couchbase.bootstrap.timeout": "20s",
+    "couchbase.bucket": "orders",
+    "couchbase.default.collection": "_default._default",
+    "couchbase.username": "Administrator",
+    "couchbase.password": "password123",
+
+    "couchbase.document.id": "${/event_id}",
+
+    "couchbase.sink.handler": "com.couchbase.connect.kafka.handler.sink.UpsertSinkHandler",
+
+    "couchbase.durability": "NONE",
+    "couchbase.persist.to": "NONE",
+    "couchbase.replicate.to": "NONE",
+
+    "couchbase.retry.timeout": "10s",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true",
+    "errors.deadletterqueue.topic.name": "external.events.dlq",
+    "errors.deadletterqueue.topic.replication.factor": "1"
+  }
+}

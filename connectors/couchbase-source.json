@@ -1,0 +1,36 @@
+{
+  "name": "couchbase-cdc-source",
+  "config": {
+    "connector.class": "com.couchbase.connect.kafka.CouchbaseSourceConnector",
+    "tasks.max": "2",
+
+    "couchbase.seed.nodes": "couchbase",
+    "couchbase.bootstrap.timeout": "20s",
+    "couchbase.bucket": "orders",
+    "couchbase.username": "Administrator",
+    "couchbase.password": "password123",
+
+    "couchbase.collections": "_default._default",
+
+    "couchbase.topic": "couchbase.orders.cdc",
+    "couchbase.topic.prefix": "",
+
+    "couchbase.source.handler": "com.couchbase.connect.kafka.handler.source.RawJsonWithMetadataSourceHandler",
+    
+    "couchbase.event.filter": "com.couchbase.connect.kafka.filter.AllPassFilter",
+
+    "couchbase.flow.control.buffer": "128m",
+    "couchbase.persistence.polling.interval": "100ms",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+
+    "couchbase.compression": "enabled",
+    "couchbase.log.document.lifecycle": "false",
+
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}
